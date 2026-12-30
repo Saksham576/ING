@@ -1,6 +1,6 @@
 # ING
 
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/ING/pkgs/container/ing)
+[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/ing?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/ing)
 
 <p align="center"><img src="assets/ing.svg" alt="ing" width="160"></p>
 **Intent graph for verified work reuse.**
@@ -51,7 +51,7 @@ and trademark clearance must be checked before any registry publication.
 No Python needed. From a folder with an ING manifest such as [examples/report](examples/report):
 
 ```sh
-docker run --rm -v "${PWD}:/work:ro" ghcr.io/uniqueopensource/ing:0.1.2 validate original.ing
+docker run --rm -v "${PWD}:/work:ro" uniqueoss/ing:0.1.2 validate original.ing
 ```
 
 The command is the same in Bash, zsh and PowerShell. The image is for x86-64, and [container/README.md](container/README.md) shows a stricter sandboxed command.
