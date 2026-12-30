@@ -1,5 +1,7 @@
 # ING
 
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/ING/pkgs/container/ing)
+
 <p align="center"><img src="assets/ing.svg" alt="ing" width="160"></p>
 **Intent graph for verified work reuse.**
 
@@ -43,6 +45,16 @@ No runtime dependencies, background service, network account, or third-party
 API are needed. The distribution name is `uniqueoss-ing`, the import is `ing`,
 the command is `ing`, and the manifest format is `.ing`. Package-name ownership
 and trademark clearance must be checked before any registry publication.
+
+## Run with Docker
+
+No Python needed. From a folder with an ING manifest such as [examples/report](examples/report):
+
+```sh
+docker run --rm -v "${PWD}:/work:ro" ghcr.io/uniqueopensource/ing:0.1.2 validate original.ing
+```
+
+The command is the same in Bash, zsh and PowerShell. The image is for x86-64, and [container/README.md](container/README.md) shows a stricter sandboxed command.
 
 ## Get started: visual workspace review
 
