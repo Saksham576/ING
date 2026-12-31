@@ -34,6 +34,31 @@ def manifest():
 
 
 class ModelTests(unittest.TestCase):
+    def test_suggests_only_close_ids_of_the_right_kind(self):
+        for field, typo, match in [
+            ("requirements", "activ_only", "active_only"),
+            ("sources", "raww", "raw"),
+            ("depends_on", "totl", "total"),
+        ]:
+            with self.subTest(field=field):
+                m = manifest()
+                m["requirements"].append({"id": "active_only", "text": "Active orders"})
+                m["tasks"][2][field] = [typo]
+                with self.assertRaises(IngError) as error:
+                    validate(m)
+                self.assertTrue(str(error.exception).endswith(f"Did you mean {match}?"))
+                m["tasks"][2][field] = ["unrelated_identifier"]
+                with self.assertRaises(IngError) as error:
+                    validate(m)
+                self.assertNotIn("Did you mean", str(error.exception))
+
+    def test_suggests_only_one_id_when_several_are_close(self):
+        m = manifest()
+        m["requirements"] += [{"id": f"report{i}", "text": "Report"} for i in range(5)]
+        m["tasks"][0]["requirements"] = ["report"]
+        with self.assertRaisesRegex(IngError, r"unknown requirement report\. Did you mean report[0-4]\?$"):
+            validate(m)
+
     def test_portable_reserved_names_and_long_file_component(self):
         for path in ("conin$.txt","LPT².txt","con .txt","x"*256+".csv","名"*100+".txt"):
             m=manifest()
