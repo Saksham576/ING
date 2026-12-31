@@ -361,6 +361,35 @@ class CLITests(unittest.TestCase):
         (self.root/"changed.ing").write_text(json.dumps(m))
         p=self.call("plan","snapshot.json","changed.ing","--format","json")
         self.assertEqual(p.returncode,3,p.stderr);self.assertEqual(json.loads(p.stdout)["counts"]["redo"],1)
+    def test_plan_exit_zero_with_work(self):
+        self.call("init","--out","work.ing")
+        (self.root/"report.txt").write_text("Report ready")
+        self.assertEqual(self.call("snapshot","work.ing","--out","baseline.json").returncode,0)
+        self.assertEqual(self.call("plan","baseline.json","work.ing").returncode,0)
+        m=json.loads((self.root/"work.ing").read_text())
+        m["requirements"][0]["text"]="Changed"
+        (self.root/"changed.ing").write_text(json.dumps(m))
+        self.assertEqual(self.call("plan","baseline.json","changed.ing").returncode,3)
+        self.assertEqual(self.call("plan","baseline.json","changed.ing","--exit-zero").returncode,0)
+    def test_plan_exit_zero_nothing_to_do(self):
+        self.call("init","--out","work.ing")
+        (self.root/"report.txt").write_text("Report ready")
+        self.assertEqual(self.call("snapshot","work.ing","--out","baseline.json").returncode,0)
+        self.assertEqual(self.call("plan","baseline.json","work.ing").returncode,0)
+        self.assertEqual(self.call("plan","baseline.json","work.ing","--exit-zero").returncode,0)
+    def test_plan_exit_zero_review(self):
+        self.call("init","--out","work.ing")
+        self.assertEqual(self.call("snapshot","work.ing","--out","baseline.json").returncode,4)
+        self.assertEqual(self.call("plan","baseline.json","work.ing").returncode,4)
+        self.assertEqual(self.call("plan","baseline.json","work.ing","--exit-zero").returncode,0)
+    def test_plan_exit_zero_real_error(self):
+        self.call("init","--out","work.ing")
+        (self.root/"report.txt").write_text("Report ready")
+        self.assertEqual(self.call("snapshot","work.ing","--out","baseline.json").returncode,0)
+        (self.root/"bad.ing").write_text('{"format":"ing/9"}')
+        r=self.call("plan","baseline.json","bad.ing","--exit-zero")
+        self.assertEqual(r.returncode,2)
+        self.assertIn("ing:",r.stderr)
     def test_no_overwrite(self):
         (self.root/"existing").write_text("preserve")
         r=self.call("init","--out","existing")

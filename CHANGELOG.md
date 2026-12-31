@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `ing plan --exit-zero` exits 0 when the plan was made, whatever its result. Real errors still exit 2.
 - Suggest a close ID when a task references an unknown requirement, source or prerequisite.
 
 ## 0.1.2

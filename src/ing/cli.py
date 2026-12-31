@@ -92,6 +92,7 @@ def parser() -> argparse.ArgumentParser:
     compare.add_argument("--root",help="Defaults to manifest folder")
     compare.add_argument("--format",choices=["text","json","html"],default="text")
     compare.add_argument("--out",help="New report path; defaults to stdout")
+    compare.add_argument("--exit-zero",action="store_true",help="Exit 0 when the plan was made, whatever its result; real errors still exit 2")
     chk = subs.add_parser("check-plan", help="Recompute a saved JSON plan against current local evidence")
     chk.add_argument("snapshot")
     chk.add_argument("manifest")
@@ -159,6 +160,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.format == "json" and len(content.encode("utf-8")) > MAX_SNAPSHOT_BYTES:
                 raise IngError("Plan exceeds 64 MiB; split the project")
             emit(content,args.out,args.portable_output)
+            if args.exit_zero:
+                return 0
             return 4 if result["counts"]["review"] else 3 if result["counts"]["redo"] or result["removed_tasks"] else 0
     except BrokenPipeError:
         return 2
