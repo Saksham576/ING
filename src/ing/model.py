@@ -6,6 +6,7 @@ import heapq
 import json
 import re
 import unicodedata
+from difflib import get_close_matches
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -200,6 +201,14 @@ def _unique(items: list[dict], name: str) -> dict[str, dict]:
     return result
 
 
+def _unknown(task: str, kind: str, key: str, known: dict[str, dict]) -> IngError:
+    message = f"{task}: unknown {kind} {key}"
+    matches = get_close_matches(key, known, n=1, cutoff=0.75)
+    if matches:
+        message += f". Did you mean {matches[0]}?"
+    return IngError(message)
+
+
 def order(tasks: list[dict]) -> list[str]:
     """Kahn ordering, with lexical tie breaks, no recursion."""
     by = _unique(tasks, "tasks")
@@ -208,7 +217,7 @@ def order(tasks: list[dict]) -> list[str]:
     for k, t in by.items():
         for dep in t["depends_on"]:
             if dep not in by:
-                raise IngError(f"{k}: unknown task prerequisite {dep}")
+                raise _unknown(k, "task prerequisite", dep, by)
             followers[dep].append(k)
     queue = [k for k, d in degree.items() if not d]
     heapq.heapify(queue)
@@ -280,10 +289,10 @@ def validate(document: Any) -> dict:
     for t in tasks:
         for k in t["requirements"]:
             if k not in req_by:
-                raise IngError(f"{t['id']}: unknown requirement {k}")
+                raise _unknown(t["id"], "requirement", k, req_by)
         for k in t["sources"]:
             if k not in src_by:
-                raise IngError(f"{t['id']}: unknown source {k}")
+                raise _unknown(t["id"], "source", k, src_by)
     order(tasks)
     return {"format":"ing/1", "project":project, "title":title,
             "requirements":[req_by[k] for k in sorted(req_by)],

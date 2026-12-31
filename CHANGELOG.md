@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Suggest a close ID when a task references an unknown requirement, source or prerequisite.
+
 ## 0.1.2
 - Use the manifest folder by default, independent of the working directory; explicit root overrides work as before.
 - Optional exclusive output for storage without hard links.
