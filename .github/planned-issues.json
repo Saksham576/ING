@@ -1,0 +1,914 @@
+[
+  {
+    "title": "Explain a manifest that starts with a byte order mark",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "bug",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "Windows PowerShell 5.1 and some editors put a byte order mark at the start of a UTF-8 file. ING then prints this:\n\n```text\nInvalid UTF-8 JSON: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)\n```\n\nThe format does not allow the mark, so the file should still be refused. The message is written for Python developers and does not tell the user what to do.\n\n**Where to look**\n\n- `src/ing/model.py`\n\n**Done when**\n\n- [ ] The message says that the file must be saved as UTF-8 without a byte order mark\n- [ ] It names the file\n- [ ] The exit code stays 2\n- [ ] A test covers it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Allow notes in the manifest",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "format",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "JSON has no comments. Teams want to write why a task depends on a source, or who can answer questions.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] An optional field holds a note for tasks, requirements and sources\n- [ ] A changed note does not cause any work\n- [ ] It is shown in the HTML report\n- [ ] The guide explains how older versions handle it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Show the plan inside VS Code",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "vscode",
+      "visualization",
+      "python",
+      "cli"
+    ],
+    "body": "A saved plan can only be counted: so many to reuse, so many to redo. To read it, you have to look through JSON.\n\n**Where to look**\n\n- `integrations/vscode/src/extension.js`\n- `integrations/vscode/package.json`\n\n**Done when**\n\n- [ ] A view shows the tasks grouped by result, with their reasons\n- [ ] A click opens the output file if it exists\n- [ ] The extension runs no commands of the project\n- [ ] It works in light and dark themes\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Suggest the right ID after a typing mistake",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "error-messages",
+      "cli",
+      "python"
+    ],
+    "body": "`report: unknown requirement activ_only` could also say: `Did you mean active_only?`\n\n**Where to look**\n\n- `src/ing/model.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A close ID is suggested for requirements, sources and tasks\n- [ ] Nothing is suggested if no ID is close\n- [ ] The list stays short\n- [ ] Tests cover both cases\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Print a success code for scripts that only want the report",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "cli",
+      "ci",
+      "python"
+    ],
+    "body": "With `set -e`, a script stops when `ing plan` returns 3, although a plan with work to do is a normal result.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `README.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] An option returns 0 when the plan was made, whatever the result is\n- [ ] Real errors still return 2\n- [ ] The README shows when to use it\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Explain how to contribute",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "onboarding",
+      "python",
+      "cli"
+    ],
+    "body": "There is no `CONTRIBUTING.md`, and the many packaging files make the project look larger than it is. The core has only a few files.\n\n**Where to look**\n\n- `README.md`\n\n**Done when**\n\n- [ ] It has the steps for setup and tests on Windows, macOS and Linux\n- [ ] Each file in `src/ing` has one sentence\n- [ ] It explains how to add a new check, with the schemas and their copies\n- [ ] It says which files should not be changed by hand\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Show what changed in a requirement",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "reporting",
+      "html",
+      "python",
+      "cli"
+    ],
+    "body": "The plan says `requirement_changed:active_only`, but not what the text was before. The baseline holds the old text, so the report could show both.\n\n**Where to look**\n\n- `src/ing/engine.py`\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] The HTML report shows the old and the new text side by side\n- [ ] Changed words are marked\n- [ ] All text is escaped\n- [ ] The effect on the plan format is described\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Use the app with the keyboard",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "accessibility",
+      "desktop",
+      "ux",
+      "python"
+    ],
+    "body": "There are no keys for the main steps. People who cannot use a mouse need many Tab presses.\n\n**Where to look**\n\n- `src/ing/desktop.py`\n- `scripts/desktop_smoke.py`\n\n**Done when**\n\n- [ ] Each main button has a key, and it is shown\n- [ ] Ctrl+O opens a manifest, and Ctrl+S saves the result\n- [ ] The focus is easy to see\n- [ ] The real window was tried without a mouse\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Report every problem in a manifest at once",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "python",
+      "cli",
+      "automation",
+      "up-for-grabs"
+    ],
+    "body": "`ing validate` stops at the first problem. A manifest that was written by hand often has several, such as unknown requirement and source IDs, so the user has to fix one, run the command and read the next.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/cli.py`\n\n**Done when**\n\n- [ ] Problems that do not depend on each other are listed together, each with the ID of the task\n- [ ] The order is always the same\n- [ ] The number of messages has a limit\n- [ ] `validate()` in the library still raises `IngError`\n- [ ] The exit code stays 2\n- [ ] Tests use a manifest with three mistakes\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Write down when a baseline was made",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "format",
+      "snapshot",
+      "python",
+      "cli"
+    ],
+    "body": "A folder with five baselines says nothing about their age or version.\n\n**Where to look**\n\n- `src/ing/engine.py`\n- `src/ing/cli.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A label can be given when a baseline is made, such as a date or a commit\n- [ ] It is shown in reports\n- [ ] Without a label, the file is the same for the same content, as today\n- [ ] Old baselines can still be read\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add an example for a software release",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "examples",
+      "python",
+      "cli"
+    ],
+    "body": "The only example is about a monthly report. Developers would recognize a release: notes, packages, checksums and an announcement.\n\n**Where to look**\n\n- `examples/report/README.md`\n- `README.md`\n\n**Done when**\n\n- [ ] The example has a manifest before and after a change\n- [ ] All files are small and made up\n- [ ] The README shows the expected plan\n- [ ] A test runs it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Check the size of an output file",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "validation",
+      "checks",
+      "python"
+    ],
+    "body": "`nonempty` accepts a picture with one byte. A smallest and a largest size would find most broken exports.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A new check has a lowest and a highest number of bytes\n- [ ] The limits are checked like in `csv_rows`\n- [ ] The schemas and the format guide describe it\n- [ ] Tests cover both limits\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Show the evidence in the HTML report",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "html",
+      "reporting",
+      "python",
+      "cli"
+    ],
+    "body": "A failed check is shown as `artifact check failed`. The plan knows which of the checks failed and how large the file is, but the report leaves it out.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Each task lists its checks and their results\n- [ ] The size and the short checksum of the file are shown\n- [ ] It is folded, so that the page stays short\n- [ ] Tests cover a failed check\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Publish the Docker image for ARM computers",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "docker",
+      "arm64",
+      "python",
+      "cli"
+    ],
+    "body": "The image on Docker Hub is only for x86-64. It runs slowly on a Mac with Apple silicon and not at all on many small servers.\n\n**Where to look**\n\n- `docker/Dockerfile`\n- `.github/workflows/docker-hub.yml`\n- `README.md`\n\n**Done when**\n\n- [ ] The image is built for `amd64` and `arm64`\n- [ ] Both are tested with the example\n- [ ] The README names both\n- [ ] The user inside the image still has no special rights\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Create a manifest by answering questions",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "cli",
+      "onboarding",
+      "python",
+      "automation"
+    ],
+    "body": "`ing init` writes a sample with one task. The next step, writing real JSON by hand, is the hardest part for new users.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `README.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Questions ask for the outputs, the inputs and the rules\n- [ ] The result is always valid\n- [ ] Without a terminal, the command works as today\n- [ ] Tests cover a short dialog\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add snippets for new entries in VS Code",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "vscode",
+      "python",
+      "cli"
+    ],
+    "body": "A new task has six fields, and most of them are typed again each time.\n\n**Where to look**\n\n- `integrations/vscode/package.json`\n- `integrations/vscode/README.md`\n\n**Done when**\n\n- [ ] There are snippets for a task, a source, a requirement and each check\n- [ ] The result is valid after filling the gaps\n- [ ] They are offered only in `.ing` files\n- [ ] The README lists them\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Make the HTML report easy to print and add a light theme",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "accessibility",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "The report always has light text on a dark background. Browsers leave out backgrounds when printing, so the text is almost invisible on paper. People who prefer a light screen cannot change it.\n\n**Where to look**\n\n- `src/ing/report.py`\n\n**Done when**\n\n- [ ] The report follows the light or dark setting of the system\n- [ ] The printed page has dark text on white, and a task is not split across two pages\n- [ ] Reuse, redo and review can be told apart without color\n- [ ] Text contrast is at least 4.5 to 1 in both themes\n- [ ] The file still loads nothing from the network\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add colors to the terminal report",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "cli",
+      "ux",
+      "python"
+    ],
+    "body": "`REUSE`, `REDO` and `REVIEW` have the same look in the terminal. Colors make a long plan readable at a glance.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `src/ing/cli.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Colors are used only in a terminal\n- [ ] `NO_COLOR` and an option turn them off\n- [ ] Files never hold color codes\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "List all reasons and codes of a plan",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "json",
+      "python",
+      "cli"
+    ],
+    "body": "Programs that read the JSON plan see codes such as `source_content_changed:orders`. The guide does not list them.\n\n**Where to look**\n\n- `spec/ING-1.md`\n- `src/ing/engine.py`\n\n**Done when**\n\n- [ ] A table has each code, its result and what to do\n- [ ] It says how to split the code from the ID\n- [ ] A test notices a code that is not in the table\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Read CSV files with semicolons or tabs",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "csv",
+      "checks",
+      "python",
+      "cli"
+    ],
+    "body": "Spreadsheets in many countries write semicolons. The CSV checks then see one single column.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] The separator can be named in the check\n- [ ] A comma stays the default\n- [ ] Quotes and line breaks inside values work\n- [ ] Tests cover both separators\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Sort and filter results in the app",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "desktop",
+      "ux",
+      "python",
+      "cli"
+    ],
+    "body": "The table in the app shows all tasks in one fixed order.\n\n**Where to look**\n\n- `src/ing/desktop.py`\n- `src/ing/workspace_ui.py`\n- `tests/test_guided.py`\n\n**Done when**\n\n- [ ] A click on a header sorts the table\n- [ ] Tasks can be filtered by result\n- [ ] The saved report always holds all tasks\n- [ ] The summary says when a filter is active\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Keep underscores in IDs in the HTML report",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "bug",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "To make reasons readable, the HTML report and the desktop window replace every underscore with a space. That also changes the IDs. For a requirement called `active_only`, the report shows `requirement changed:active only`, which is not in the manifest.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `src/ing/workspace_ui.py`\n\n**Done when**\n\n- [ ] Only the fixed part of a reason is made readable\n- [ ] IDs appear exactly as in the manifest\n- [ ] The JSON plan and the text report do not change\n- [ ] Tests cover an ID with underscores in the HTML report and in `rows()`\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Use a whole folder as a source",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "format",
+      "sources",
+      "python",
+      "cli"
+    ],
+    "body": "A source is always one file. A project with 300 pictures needs 300 entries, and a new picture is not noticed at all.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A folder, or a pattern for files, can be a source\n- [ ] New, removed and changed files are noticed\n- [ ] Links and limits are handled as strictly as for files\n- [ ] The result is the same on every system\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Let AI assistants read the plan",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "ai",
+      "mcp",
+      "python",
+      "cli"
+    ],
+    "body": "AI coding tools often do all work again after a small change. With a plan, they would know which files can stay. MCP is a common way to connect such tools.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/engine.py`\n- `README.md`\n\n**Done when**\n\n- [ ] A small MCP server can validate a manifest and return a plan\n- [ ] It only reads, and only inside a folder that the user chose\n- [ ] It is optional\n- [ ] The README shows how to connect one client\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Mention requirements and sources that no task uses",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "validation",
+      "cli",
+      "python"
+    ],
+    "body": "A requirement that no task points to has no effect. When it changes, the plan still says that everything can be reused. This is probably a mistake in the manifest.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/cli.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] `ing validate` lists unused requirements and sources\n- [ ] It is a hint and not an error\n- [ ] The JSON output has a field for it\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Open the HTML report in the browser",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "cli",
+      "html",
+      "python"
+    ],
+    "body": "After `--format html --out review.html`, you have to find the file and open it. The app also only says that it was saved.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/desktop.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] An option opens the new file in the default browser\n- [ ] The app has a button for it\n- [ ] On a computer without a screen, it only shows the path\n- [ ] Nothing is sent over the network\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Test the planner with random projects",
+    "labels": [
+      "help wanted",
+      "testing",
+      "python",
+      "cli",
+      "automation",
+      "up-for-grabs"
+    ],
+    "body": "The rules for reusing work are the heart of ING. The tests use small examples made by hand.\n\n**Where to look**\n\n- `tests/test_ing.py`\n- `src/ing/engine.py`\n\n**Done when**\n\n- [ ] Random graphs and changes are created with a fixed start value\n- [ ] A task is never reused if something it depends on has changed\n- [ ] Tasks that do not depend on a change are not affected\n- [ ] The tests run in less than a minute\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Compare two manifests without a baseline",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "cli",
+      "python",
+      "automation",
+      "up-for-grabs"
+    ],
+    "body": "In a review, people want to know what a change of the manifest means before anything is built.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/model.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] `ing diff old.ing new.ing` lists added, removed and changed entries\n- [ ] It shows which tasks depend on them\n- [ ] No file of the workspace is read\n- [ ] Exit codes are in the format guide\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Tell where an unexpected error came from",
+    "labels": [
+      "help wanted",
+      "bug",
+      "desktop",
+      "error-messages",
+      "python",
+      "cli"
+    ],
+    "body": "If something unexpected happens in the app, it says: `Use CLI diagnostics to investigate.` There is no command with this name.\n\n**Where to look**\n\n- `src/ing/desktop.py`\n- `tests/test_guided.py`\n\n**Done when**\n\n- [ ] The message names the command that shows the same problem\n- [ ] The type of the error is shown, without private file contents\n- [ ] The error can be copied for a bug report\n- [ ] A test covers it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Say which tasks failed after ing snapshot",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "When a task cannot be verified, `ing snapshot --out baseline.json` ends with code 4 and prints nothing. The user has to open the file and look for `unverified`.\n\n**Where to look**\n\n- `src/ing/cli.py`\n\n**Done when**\n\n- [ ] A short list on stderr names each task that is not verified, with the reason, for example `report: missing`\n- [ ] A failed check shows its kind\n- [ ] stdout still holds only the snapshot when `--out` is not used\n- [ ] The exit codes stay the same\n- [ ] Tests cover a missing file and a failed check\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Show which tasks can be done at the same time",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "planning",
+      "cli",
+      "python",
+      "automation"
+    ],
+    "body": "The plan is a list in the right order, but a team wants to share the work.\n\n**Where to look**\n\n- `src/ing/engine.py`\n- `src/ing/report.py`\n- `src/ing/cli.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Tasks that do not wait for each other are shown as one group\n- [ ] Only tasks that need work are included\n- [ ] The JSON plan keeps its form, or the change is described\n- [ ] Tests cover two independent chains\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add an example for work done with AI",
+    "labels": [
+      "help wanted",
+      "documentation",
+      "examples",
+      "ai",
+      "python",
+      "cli"
+    ],
+    "body": "Texts, pictures and translations made with AI cost time and money. ING can show which of them really need to be made again when the task changes.\n\n**Where to look**\n\n- `examples/report/README.md`\n- `README.md`\n\n**Done when**\n\n- [ ] The example has several texts that depend on two rules\n- [ ] Changing one rule affects only some of them\n- [ ] It works without an AI account\n- [ ] It says clearly what the checks cannot prove\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Compare an output with a known checksum",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "validation",
+      "checks",
+      "security",
+      "python"
+    ],
+    "body": "Some files must never change, such as a license text or a signed contract. A check with the expected SHA-256 would say so in the manifest itself.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A new check compares the checksum\n- [ ] A wrong form of the checksum is refused\n- [ ] The guide says what this proves and what not\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Draw larger graphs",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "html",
+      "visualization",
+      "python",
+      "cli"
+    ],
+    "body": "With more than 80 tasks, or more than ten next to each other, the report shows no graph at all.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Larger graphs are drawn in a useful form, for example only the part that needs work\n- [ ] The file stays small enough to open quickly\n- [ ] The complete list stays below\n- [ ] Tests cover a graph with 200 tasks\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Translate the HTML report",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "i18n",
+      "html",
+      "python",
+      "cli"
+    ],
+    "body": "The report is meant for people who decide about the work, and they may not read English.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `src/ing/cli.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] The language of the report can be chosen\n- [ ] Texts from the manifest are not changed\n- [ ] One second language is complete, with the right `lang` in the page\n- [ ] A test notices a missing text\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Start from an example",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "cli",
+      "examples",
+      "python"
+    ],
+    "body": "A manifest for a monthly report looks different from one for a software release or a translated website.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `README.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] `ing init` can list and use a few templates\n- [ ] Each one has a short explanation\n- [ ] All templates are checked by a test\n- [ ] The default stays the same\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Explain why a file cannot be inspected in VS Code",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "bug",
+      "vscode",
+      "error-messages",
+      "python"
+    ],
+    "body": "Each problem gives the same long message. The code knows if the file is too large, is not JSON or has an unknown format, but this is thrown away.\n\n**Where to look**\n\n- `integrations/vscode/src/extension.js`\n- `integrations/vscode/src/inspect.js`\n\n**Done when**\n\n- [ ] The message names the real reason\n- [ ] It shows no private paths or file contents\n- [ ] Files that start with a byte order mark are explained or accepted\n- [ ] Tests cover each reason\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Explain why a JSON check could not be read",
+    "labels": [
+      "help wanted",
+      "bug",
+      "python",
+      "cli",
+      "automation",
+      "up-for-grabs"
+    ],
+    "body": "`json_equals` reads the whole artifact with the strict rules for manifests, where decimal numbers are not allowed. This artifact fails a check on `/status`:\n\n```json\n{\"status\": \"ok\", \"ratio\": 0.5}\n```\n\nThe result is `artifact_format_or_value_invalid`. Nothing says that the number `0.5` is the reason, although the check does not look at it.\n\n**Where to look**\n\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n\n**Done when**\n\n- [ ] Decimal numbers elsewhere in the artifact no longer make the check fail, or the result names the decimal number as the cause\n- [ ] The decision is written in `spec/ING-1.md`\n- [ ] Comparing with a decimal number is still not allowed in `ing/1`\n- [ ] Old snapshots can still be read\n- [ ] Tests cover the example above\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Complete commands with the Tab key",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "cli",
+      "python",
+      "automation",
+      "up-for-grabs"
+    ],
+    "body": "The shell cannot complete the commands and options of `ing`.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `README.md`\n\n**Done when**\n\n- [ ] Bash, zsh, fish and PowerShell are supported\n- [ ] No package is added for normal use\n- [ ] The README has one line for each shell\n- [ ] A test notices a command that is missing\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Describe how to use ING from Python",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "api",
+      "python",
+      "cli"
+    ],
+    "body": "The README names five functions, but shows no call. People do not know what they take and return.\n\n**Where to look**\n\n- `README.md`\n- `src/ing/engine.py`\n\n**Done when**\n\n- [ ] A complete example validates, captures and plans\n- [ ] It shows how to handle `IngError`\n- [ ] The example is run by a test\n- [ ] It says which parts may still change\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Explain the reasons in plain sentences",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "reporting",
+      "ux",
+      "python"
+    ],
+    "body": "The report shows short codes such as `baseline_task_unverified` or `upstream_redo:total`. New users have to guess their meaning.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `src/ing/workspace_ui.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Each code has a sentence that says what happened\n- [ ] The text report, the HTML report and the app use the same sentences\n- [ ] The JSON plan keeps the codes\n- [ ] A test notices a code without a sentence\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Show all details of a task in the app",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "desktop",
+      "ux",
+      "python",
+      "cli"
+    ],
+    "body": "Long reasons are cut in the table, and they cannot be copied.\n\n**Where to look**\n\n- `src/ing/desktop.py`\n- `src/ing/workspace_ui.py`\n- `tests/test_guided.py`\n\n**Done when**\n\n- [ ] Selecting a row shows the full text below\n- [ ] It can be copied\n- [ ] It shows the requirements and sources of the task\n- [ ] It works with the keyboard\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add exit code 5 to the format guide",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "`ing check-plan` returns 5 when a saved plan no longer matches the current files. The README says so. The list of exit codes in `spec/ING-1.md` ends at 4, so someone who writes a CI step from the format guide does not know the value.\n\n**Where to look**\n\n- `spec/ING-1.md`\n\n**Done when**\n\n- [ ] The list in `spec/ING-1.md` holds 0, 2, 3, 4 and 5 with a short meaning\n- [ ] It says which commands can return each code\n- [ ] README and guide agree\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Allow several outputs for one task",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "format",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "One step often makes several files, for example a PDF and a data file. Today this needs two tasks that are really one.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A task can name more than one output, with checks for each\n- [ ] A task must be redone if one of them changed\n- [ ] Manifests with one output work as before\n- [ ] The change of the format is described\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Use ING in GitHub Actions",
+    "labels": [
+      "help wanted",
+      "documentation",
+      "github-actions",
+      "ci",
+      "python",
+      "cli"
+    ],
+    "body": "The exit codes are made for automation, but there is no example.\n\n**Where to look**\n\n- `README.md`\n- `examples/report/README.md`\n\n**Done when**\n\n- [ ] A workflow compares a baseline with a pull request and shows the plan in the summary\n- [ ] It explains where the baseline is stored, and why it must be trusted\n- [ ] It works for pull requests from forks without secrets\n- [ ] The example was run\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Check sums with decimal amounts",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "csv",
+      "validation",
+      "python",
+      "cli"
+    ],
+    "body": "`csv_sum` accepts only whole numbers. A column with `19.99` fails, so amounts have to be written in cents.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Amounts with a fixed number of decimals can be added up exactly\n- [ ] No floating-point numbers are used\n- [ ] The format guide and the schemas describe it\n- [ ] Old manifests work as before\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Search and filter in the HTML report",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "html",
+      "reporting",
+      "python",
+      "cli"
+    ],
+    "body": "A report with 300 tasks is one long page.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Tasks can be filtered by result\n- [ ] The page still works without a connection and with its strict security rules\n- [ ] If it needs a script, the reason is explained and a report without it is possible\n- [ ] The printed page shows all tasks\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Read files faster in large projects",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "performance",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "All sources and outputs are read one after another. A project with thousands of files on a fast disk could be checked in much less time.\n\n**Where to look**\n\n- `src/ing/engine.py`\n- `scripts/benchmark.py`\n\n**Done when**\n\n- [ ] Time is measured before and after, for small and large files\n- [ ] Results and their order do not change\n- [ ] The use of memory stays limited\n- [ ] It works on Python 3.10 and newer\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Show only the tasks that need work",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "cli",
+      "python",
+      "automation"
+    ],
+    "body": "In a plan with 200 tasks, 190 can be reused. The other ten are hard to find in the terminal.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] The text report can be limited to one or more results\n- [ ] The counts at the top stay complete\n- [ ] The exit code does not change\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Mark mistakes in VS Code while typing",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "vscode",
+      "javascript",
+      "python",
+      "cli"
+    ],
+    "body": "The extension checks the form of a manifest. A task that points to a requirement that does not exist looks fine in the editor.\n\n**Where to look**\n\n- `integrations/vscode/src/extension.js`\n- `integrations/vscode/package.json`\n\n**Done when**\n\n- [ ] Unknown and repeated IDs are underlined\n- [ ] Circles between tasks are found\n- [ ] Large files do not slow down the editor\n- [ ] Tests cover each mistake\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add a Markdown format for ing plan",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "python",
+      "cli",
+      "automation",
+      "up-for-grabs"
+    ],
+    "body": "A plan can be text, JSON or HTML. None of these reads well in a pull request comment or in the summary of a GitHub Actions run, where Markdown is expected.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `src/ing/cli.py`\n\n**Done when**\n\n- [ ] `ing plan --format markdown` prints the counts, a table of tasks and the removed tasks\n- [ ] Titles with `|`, backticks, HTML or line breaks cannot break the table\n- [ ] Tasks to redo or review come first\n- [ ] The README shows how to add it to a workflow summary\n- [ ] Tests cover the special characters\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Save a plan as CSV",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "reporting",
+      "csv",
+      "python"
+    ],
+    "body": "Teams want to put the open tasks into a spreadsheet or a project tool.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `src/ing/cli.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] `--format csv` writes one line for each task\n- [ ] Several reasons fit in one cell\n- [ ] Text that could run as a formula is made safe\n- [ ] Tests read the file again\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add an example for translated pages",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "examples",
+      "i18n",
+      "python"
+    ],
+    "body": "When one paragraph of the English page changes, which of the ten languages must be updated? This is a good case for ING.\n\n**Where to look**\n\n- `examples/report/README.md`\n- `README.md`\n\n**Done when**\n\n- [ ] The example has one source page and three languages\n- [ ] A change in the source marks the right translations\n- [ ] The README explains the steps\n- [ ] A test runs it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Check that a JSON field exists or a list has enough entries",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "json",
+      "checks",
+      "validation",
+      "python"
+    ],
+    "body": "`json_equals` needs the exact value. Often it is enough to know that `/items` has at least one entry, or that `/version` is there.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] One check looks for a field, whatever its value is\n- [ ] One check compares the number of entries in a list\n- [ ] The schemas and the format guide describe both\n- [ ] Tests cover missing fields\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Show which check failed in the app",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "bug",
+      "desktop",
+      "ux",
+      "python"
+    ],
+    "body": "After **Capture baseline**, the app says `Missing or unverified evidence`. It does not say if the file is missing, or which check failed.\n\n**Where to look**\n\n- `src/ing/workspace_ui.py`\n- `tests/test_guided.py`\n\n**Done when**\n\n- [ ] The row names the reason for each task\n- [ ] A task that only waits for another one says so\n- [ ] The words are easy to understand\n- [ ] Tests cover each case\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Get completion for .ing files in every editor",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "json",
+      "editor",
+      "python",
+      "cli"
+    ],
+    "body": "VS Code gets the schema from the extension. Other editors look for schemas in the public SchemaStore.\n\n**Where to look**\n\n- `spec/plan.schema.json`\n- `src/ing/schemas/snapshot.schema.json`\n- `README.md`\n\n**Done when**\n\n- [ ] The steps for JetBrains, Neovim and others are described\n- [ ] An entry for the public SchemaStore is prepared\n- [ ] The schemas have a permanent address\n- [ ] Descriptions of the fields appear while typing\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Write the manifest in YAML or TOML",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "yaml",
+      "cli",
+      "python",
+      "automation"
+    ],
+    "body": "Long requirement texts are hard to write in JSON, because every line break has to be `\\n`.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/model.py`\n- `README.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] One command turns a YAML or TOML file into a `.ing` file\n- [ ] The `.ing` format does not change\n- [ ] No package is needed for people who use only JSON\n- [ ] Special YAML features such as links are refused\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Inspect larger files in VS Code",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "bug",
+      "vscode",
+      "javascript",
+      "python"
+    ],
+    "body": "ING allows manifests up to 4 MiB and baselines up to 64 MiB. The extension refuses everything above 1 MiB, so it does not work for larger projects.\n\n**Where to look**\n\n- `integrations/vscode/src/inspect.js`\n- `integrations/vscode/README.md`\n\n**Done when**\n\n- [ ] The limits fit the format, or a larger one is chosen with a reason\n- [ ] The editor does not freeze\n- [ ] The README names the limit\n- [ ] Tests cover a file just below and above it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Say which entry of the manifest is wrong",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "bug",
+      "error-messages",
+      "python",
+      "cli"
+    ],
+    "body": "If a field is missing, the message is `task: missing ['checks'], unknown []`. In a manifest with 60 tasks, nobody knows which task it is.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] The message holds the ID, or the number of the entry if there is no ID\n- [ ] It works for requirements, sources, tasks and checks\n- [ ] Exit codes do not change\n- [ ] Tests cover each kind\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Make doctor and validate easy to read",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "cli",
+      "ux",
+      "python"
+    ],
+    "body": "`ing doctor` and `ing validate` print only JSON. A person who runs them for the first time wants to read: everything is fine, or what to do.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/health.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] In a terminal, short sentences are shown\n- [ ] An option prints the JSON of today\n- [ ] Scripts that read the output keep working, or the change is announced\n- [ ] Tests cover both forms\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add type information for Python users",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "typing",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "All documents are described as `dict`. An editor cannot tell which fields a plan has.\n\n**Where to look**\n\n- `src/ing/engine.py`\n- `src/ing/model.py`\n- `pyproject.toml`\n\n**Done when**\n\n- [ ] The main documents have their own types\n- [ ] The package holds the file `py.typed`\n- [ ] A type checker runs in CI\n- [ ] The behavior does not change\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Ask about one task",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "cli",
+      "reporting",
+      "python",
+      "automation"
+    ],
+    "body": "In a large plan it is hard to follow why one task must be done again. The reason may be three steps earlier.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] `ing explain` shows one task, its reasons and the way back to the first change\n- [ ] It lists the tasks that depend on it\n- [ ] An unknown ID gets a clear message\n- [ ] Tests cover a chain of three tasks\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Add a dark theme to the app",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "desktop",
+      "accessibility",
+      "python",
+      "cli"
+    ],
+    "body": "The window has fixed light colors. The HTML report is always dark, so both look very different.\n\n**Where to look**\n\n- `src/ing/desktop.py`\n\n**Done when**\n\n- [ ] The window follows the system, or can be changed\n- [ ] All colors have enough contrast, also in the table\n- [ ] It works on Windows, macOS and Linux\n- [ ] Screenshots of both themes are in the pull request\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Fix the slogan at the top of the README",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "The line `**Intent graph for verified work reuse.**` comes directly after the `<p>` block with the logo, without an empty line. Markdown treats it as part of the HTML block, so the asterisks can be seen on the project page.\n\nThe README also still says that the package name must be checked before any publication, although the package is on PyPI.\n\n**Where to look**\n\n- `README.md`\n\n**Done when**\n\n- [ ] The slogan is shown in bold, without asterisks\n- [ ] The outdated sentence about the package name is removed or corrected\n- [ ] The page looks right on GitHub and on PyPI\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Notice when a task was only renamed",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "planning",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "If the ID of a task changes, the plan shows a new task and a removed one, and all work must be done again.\n\n**Where to look**\n\n- `src/ing/engine.py`\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] The report mentions tasks that look the same except for the ID\n- [ ] It is only a hint, and the result stays safe\n- [ ] Nothing is guessed if several tasks fit\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Use ING in GitLab",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "documentation",
+      "gitlab",
+      "ci",
+      "python"
+    ],
+    "body": "GitLab users need a different file. The Docker image makes it short.\n\n**Where to look**\n\n- `README.md`\n- `examples/report/README.md`\n\n**Done when**\n\n- [ ] A small `.gitlab-ci.yml` runs a plan and keeps the report\n- [ ] The exit codes 3 and 4 are handled\n- [ ] The image has a fixed version\n- [ ] The example was run\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Check that a text is not in the output",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "validation",
+      "checks",
+      "python",
+      "cli"
+    ],
+    "body": "`text_contains` can prove that a word is there. It is just as useful to prove that `TODO`, `DRAFT` or an old company name is gone.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A new check passes if the text is missing\n- [ ] A file that cannot be read as text fails\n- [ ] The schemas and the format guide describe it\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Link prerequisites in the HTML report",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "html",
+      "reporting",
+      "python"
+    ],
+    "body": "A task says `Prerequisites: orders, totals`, but these are only words. You have to scroll to find them.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Each name jumps to its task\n- [ ] Boxes in the graph jump to the task too\n- [ ] IDs with dots and dashes work\n- [ ] All text stays escaped\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Allow outputs larger than 32 MiB",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "format",
+      "performance",
+      "python",
+      "cli"
+    ],
+    "body": "A video, a data file or an installer is often larger than 32 MiB. It is then reported as `file_size_limit` and must be reviewed each time.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] Large files get a checksum without being read into memory at once\n- [ ] Checks that need the content keep a limit, and say so\n- [ ] The new limit is in the guide\n- [ ] Tests do not need a huge file\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Check again when a file changes",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "cli",
+      "ux",
+      "python",
+      "automation"
+    ],
+    "body": "While working through a plan, you run the same command after each step.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/engine.py`\n- `README.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A watch mode shows the plan again after a change\n- [ ] It only reads the files that the manifest names\n- [ ] It works on Windows, macOS and Linux\n- [ ] Ctrl+C stops it cleanly\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Suggest IDs and jump to them in VS Code",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "vscode",
+      "javascript",
+      "python",
+      "cli"
+    ],
+    "body": "When writing `depends_on`, you have to remember the exact IDs of other tasks.\n\n**Where to look**\n\n- `integrations/vscode/src/extension.js`\n- `integrations/vscode/package.json`\n\n**Done when**\n\n- [ ] IDs of requirements, sources and tasks are suggested in the right place\n- [ ] **Go to definition** jumps to the entry\n- [ ] **Rename** changes all uses\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Draw the dependency graph as Mermaid",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "python",
+      "cli",
+      "automation",
+      "up-for-grabs"
+    ],
+    "body": "The HTML report has a picture of the graph, but only after a baseline exists. While writing a manifest, it helps to see the graph right away. GitHub shows Mermaid diagrams in Markdown files.\n\n**Where to look**\n\n- `src/ing/report.py`\n- `src/ing/cli.py`\n\n**Done when**\n\n- [ ] `ing graph work.ing` prints a Mermaid flowchart with sources, requirements and tasks\n- [ ] No baseline and no artifacts are needed\n- [ ] The output is the same for the same manifest\n- [ ] Special characters in titles are escaped\n- [ ] Tests cover the example project\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Read a manifest from standard input",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "cli",
+      "python",
+      "automation"
+    ],
+    "body": "Another program that creates a manifest has to write a file first.\n\n**Where to look**\n\n- `src/ing/cli.py`\n- `src/ing/model.py`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] `-` reads the manifest from standard input\n- [ ] `--root` is then needed, and the message says so\n- [ ] The size limit still works\n- [ ] Tests cover it\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Compare ING with make, Bazel and DVC",
+    "labels": [
+      "help wanted",
+      "documentation",
+      "no code",
+      "python",
+      "cli",
+      "automation"
+    ],
+    "body": "The first question of many developers is: why not simply use `make`? The README names some of these tools, but does not answer it.\n\n**Where to look**\n\n- `README.md`\n\n**Done when**\n\n- [ ] A table compares what each tool does\n- [ ] It says when another tool is the better choice\n- [ ] All facts have a link to the documentation\n- [ ] The text is fair and short\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Check that a CSV column has no empty or repeated values",
+    "labels": [
+      "help wanted",
+      "enhancement",
+      "csv",
+      "checks",
+      "validation",
+      "python"
+    ],
+    "body": "A list of customers may have the right number of rows and still hold the same ID twice.\n\n**Where to look**\n\n- `src/ing/model.py`\n- `src/ing/engine.py`\n- `spec/ING-1.md`\n- `tests/test_ing.py`\n\n**Done when**\n\n- [ ] A column can be checked for empty values\n- [ ] A column can be checked for repeated values\n- [ ] A missing column is explained\n- [ ] Large files do not become slow\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  },
+  {
+    "title": "Remember the last project in the app",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "enhancement",
+      "desktop",
+      "ux",
+      "python"
+    ],
+    "body": "Each time `ing ui` starts, the manifest, the folder and the baseline have to be chosen again.\n\n**Where to look**\n\n- `src/ing/desktop.py`\n- `tests/test_guided.py`\n\n**Done when**\n\n- [ ] The last projects can be chosen from a list\n- [ ] Files that no longer exist are handled\n- [ ] The list can be cleared and stays on the computer\n- [ ] The README mentions where it is stored\n\nWant to work on this? Comment `/take` and the bot assigns it to you."
+  }
+]
