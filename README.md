@@ -146,8 +146,17 @@ See [the monthly report walkthrough](examples/report/README.md) for ready-made,
 fictional fixtures. `ing verify` checks snapshot structure and checksum, not
 authenticity or correctness. All commands refuse to overwrite existing report
 files. Exit 3 means redo/removal; exit 4 means unresolved evidence. Exit 5
-means a saved plan no longer matches current evidence. The planner
-does not regenerate artifacts. See [format guide](spec/ING-1.md).
+means a saved plan no longer matches current evidence.
+
+In a script that only wants the report, for example under `set -e`, add
+`--exit-zero`. `plan` then exits 0 whenever the plan was made, whatever it says.
+Real errors still exit 2.
+
+```bash
+ing plan baseline.json work.ing --exit-zero
+```
+
+The planner does not regenerate artifacts. See [format guide](spec/ING-1.md).
 
 ## Key concepts
 
